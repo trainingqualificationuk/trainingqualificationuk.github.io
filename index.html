@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TQUK Certificate Verification</title>
+<style>body{font-family:Arial,sans-serif;margin:0;background:#eef4f7;color:#123}header{background:#fff;padding:20px;text-align:center;border-bottom:3px solid #0a7ea4}h1{margin:0;font-size:26px;color:#075a75}.sub{color:#456;margin-top:6px}main{max-width:560px;margin:30px auto;background:#fff;padding:28px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.08)}label{display:block;font-weight:bold;margin:16px 0 6px}input{width:100%;padding:12px;border:1px solid #b9c6cc;border-radius:6px;box-sizing:border-box}button{margin-top:22px;width:100%;padding:13px;background:#0a7ea4;color:#fff;border:0;border-radius:6px;font-size:16px;cursor:pointer}.result{margin-top:22px;padding:18px;border-radius:8px;display:none}.ok{background:#e7f7ec;border:1px solid #2e9e57}.bad{background:#fdecec;border:1px solid #d9534f}.result h3{margin:0 0 12px}.row{margin:8px 0;display:flex;gap:10px;align-items:baseline}.row b{flex:0 0 140px}.row span{font-size:14px;overflow-wrap:anywhere}@media(max-width:560px){main{margin:16px 10px;padding:18px}.row{flex-direction:column;gap:2px}.row b{flex:none}.row span{font-size:15px}header img{max-width:80vw;height:auto}}</style></head>
+<body><header><h1>TQUK</h1><div class="sub">TRAINING QUALIFICATIONS UK</div><h2>Certificate Verification</h2></header>
+<main><form id="f">
+<label>Candidate Name</label><input id="name" required placeholder="Full name">
+<label>Date Issued</label><input id="date" required placeholder="DD-MM-YYYY">
+<button type="submit">Verify Certificate</button></form>
+<div id="r" class="result"></div></main>
+<script>
+var RECORDS=[
+ {name:"NESHTEMAN RASUL EBRAHEEM",date:"22-06-2026",certRef:"24606-11036856-896106-20260622",learnerRef:"610/2625/6",centre:"BSGS College",qualification:"TQUK Functional Skills Qualification in English at Level 2 (RQF)"}
+];
+function norm(s){return (s||"").trim().toUpperCase().replace(/\s+/g," ")}
+function show(rec){var r=document.getElementById("r");r.style.display="block";
+ if(rec){r.className="result ok";r.innerHTML="<h3>✓ Certificate Verified</h3>"+
+  "<div class=row><b>Candidate Name</b><span>"+rec.name+"</span></div>"+
+  "<div class=row><b>Date Issued</b><span>"+rec.date+"</span></div>"+
+  "<div class=row><b>Certificate Number</b><span>"+rec.certRef+"</span></div>"+
+  "<div class=row><b>Qualification Number</b><span>"+rec.learnerRef+"</span></div>"+
+  "<div class=row><b>Training Provider</b><span>"+rec.centre+"</span></div>"+
+  "<div class=row><b>Qualification</b><span>"+rec.qualification+"</span></div>";}
+ else{r.className="result bad";r.innerHTML="<h3>Certificate Not Found</h3><p>No record matches the details entered. Please check and try again.</p>";}}
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+ var n=norm(document.getElementById("name").value),d=document.getElementById("date").value.trim();
+ show(RECORDS.find(function(x){return x.name===n&&x.date===d}));});
+var q=new URLSearchParams(location.search);
+if(q.get("name")&&q.get("date")){document.getElementById("name").value=q.get("name");document.getElementById("date").value=q.get("date");
+ show(RECORDS.find(function(x){return x.name===norm(q.get("name"))&&x.date===q.get("date")}));}
+</script></body></html>
